@@ -9,10 +9,24 @@ por proximidade geografica, com mapa.
 horario nem prazo de entrega combinado com o cliente. Esse aviso tambem
 aparece nas paginas publicadas.
 
-**Sem senha:** qualquer pessoa com o link de uma rota consegue ver nomes de
-clientes, enderecos e a sequencia de entrega. Os links nao sao facilmente
-adivinhaveis (dependem do codigo exato da rota do dia), mas nao ha nenhuma
-autenticacao real.
+**Motoristas sem senha:** qualquer pessoa com o link de uma rota consegue ver
+nomes de clientes, enderecos e a sequencia de entrega. So' o painel do
+supervisor, a administracao e a tela do analista pedem senha, e essa senha e'
+conferida no navegador: segura o acesso casual, nao alguem tecnico.
+
+## Excluir e recolocar uma rota
+
+Em `admin.html`, secao "Excluir ou recolocar rotas":
+
+- **Excluir** tira a rota da lista e do link do motorista na hora.
+- Ela **nao volta sozinha** quando um arquivo novo do mesmo dia e' lido.
+- **Recolocar** devolve a rota, com os dados do ultimo arquivo processado.
+- Para so' trocar os dados de uma rota, nao precisa excluir: basta o arquivo
+  novo do dia.
+
+A marcacao fica no Firestore (colecao `ajustes_rotas`, documento
+`<data>_excluida_<placa-motorista>`). Ela esconde a rota nas telas; o arquivo
+HTML continua no repositorio.
 
 ## Como funciona
 
